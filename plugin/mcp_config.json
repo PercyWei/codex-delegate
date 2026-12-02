@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "monitor": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/dist/mcp-server.mjs"],
+      "env": {
+        "CODEX_DELEGATE_DATA_DIR": "${PLUGIN_DATA}",
+        "CODEX_DELEGATE_SETTINGS_PATH": "${PLUGIN_ROOT}/settings.json"
+      },
+      "tools": {
+        "open_codex_monitor": { "eager": true }
+      }
+    }
+  }
+}

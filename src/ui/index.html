@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- INLINE_CSP -->
+  <title>Codex Monitor</title>
+  <style>/* INLINE_STYLES */</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>Codex Monitor</h1>
+        <span id="live" class="live"><span class="dot" aria-hidden="true"></span><span id="live-label">连接中</span></span>
+      </div>
+      <div class="actions">
+        <button id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings">设置 <span id="default-badge" class="badge" hidden></span></button>
+        <button id="refresh" type="button" aria-label="刷新监控" title="刷新监控">↻ <span>刷新</span></button>
+      </div>
+    </header>
+
+    <section id="settings" class="panel settings" hidden aria-labelledby="settings-title">
+      <h2 id="settings-title">默认委派设置</h2>
+      <div class="settings-fields">
+        <div class="field">
+          <label for="model-select">默认模型</label>
+          <select id="model-select"></select>
+          <input id="custom-model" type="text" placeholder="输入模型名称" aria-label="自定义模型名称" hidden>
+        </div>
+        <div class="field">
+          <label for="effort-select">默认推理强度</label>
+          <select id="effort-select"></select>
+        </div>
+      </div>
+      <p id="config-defaults" class="muted"></p>
+      <div class="actions">
+        <button id="save-settings" class="primary" type="button">保存</button>
+        <button id="reset-settings" type="button">恢复 Codex 配置</button>
+      </div>
+    </section>
+
+    <section class="history" aria-labelledby="history-title">
+      <div class="section-header">
+        <h2 id="history-title">委派记录<span id="history-count" class="count"></span></h2>
+        <button id="follow-runs" class="quiet" type="button" hidden>跟随新运行</button>
+      </div>
+      <div id="history-list" class="history-list" aria-label="委派记录"></div>
+    </section>
+
+    <section id="empty" class="panel empty" aria-label="运行状态">
+      <span class="empty-mark" aria-hidden="true">›_</span>
+      <h2 id="empty-title">正在连接监控</h2>
+      <p id="empty-body" class="muted"></p>
+    </section>
+
+    <article id="dashboard" hidden aria-label="运行详情">
+      <section class="panel run-meta" aria-labelledby="project">
+        <div class="run-heading">
+          <div>
+            <div class="run-status">
+              <span id="status-badge" class="badge status"></span>
+              <time id="elapsed" aria-label="运行时长"></time>
+            </div>
+            <h2 id="project"></h2>
+            <div id="cwd" class="path"></div>
+          </div>
+          <button id="stop" type="button" class="danger" hidden>停止运行</button>
+        </div>
+        <dl id="meta-fields" class="meta-fields"></dl>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="panel prompt" aria-labelledby="prompt-title">
+          <div class="section-header">
+            <h2 id="prompt-title">发出指令</h2>
+            <button id="copy-prompt" class="quiet" type="button">复制</button>
+          </div>
+          <pre id="prompt-text" class="prose"></pre>
+          <button id="expand-prompt" class="quiet" type="button" aria-expanded="false" aria-controls="prompt-text" hidden>展开完整指令</button>
+        </section>
+
+        <section class="panel timeline" aria-labelledby="timeline-title">
+          <div class="section-header">
+            <h2 id="timeline-title">实时执行流</h2>
+            <label id="follow-label" class="toggle"><input id="follow-timeline" type="checkbox" checked> 自动跟随</label>
+          </div>
+          <div id="timeline-viewport" class="timeline-viewport" tabindex="0" aria-label="执行流">
+            <div id="timeline-items"></div>
+          </div>
+        </section>
+
+        <section class="panel files" aria-labelledby="files-title">
+          <div class="section-header">
+            <h2 id="files-title">文件变更与 Diff</h2>
+            <span id="file-count" class="count"></span>
+          </div>
+          <ul id="file-list" class="file-list"></ul>
+          <div id="diff-list" class="diff-list"></div>
+        </section>
+
+        <section class="panel result" aria-labelledby="result-title">
+          <div class="section-header">
+            <h2 id="result-title">Codex 返回结果</h2>
+            <button id="copy-result" class="quiet" type="button">复制</button>
+          </div>
+          <pre id="result-error" class="prose error-text" hidden></pre>
+          <pre id="result-text" class="prose"></pre>
+        </section>
+      </div>
+    </article>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <dialog id="confirm" class="panel confirmation" aria-labelledby="confirm-text">
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button id="confirm-cancel" type="button" autofocus>取消</button>
+        <button id="confirm-submit" class="danger" type="button">确认</button>
+      </div>
+    </dialog>
+  </main>
+  <script>/* INLINE_SCRIPT */</script>
+</body>
+</html>

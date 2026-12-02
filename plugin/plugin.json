@@ -1,0 +1,21 @@
+{
+  "name": "codex-delegate",
+  "displayName": "Codex Delegate",
+  "version": "0.2.0",
+  "description": "将 Antigravity 的编码任务交给本机 Codex CLI，在 Codex Monitor 中查看执行流、文件差异和返回结果。",
+  "author": {
+    "name": "PercyWei",
+    "url": "https://github.com/PercyWei"
+  },
+  "homepage": "https://github.com/PercyWei/codex-delegate",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PercyWei/codex-delegate.git"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "让本机 Codex 实现当前任务，并打开 Codex Monitor。",
+    "打开 Codex Monitor，查看最近一次委托的结果。",
+    "请 Codex 审查当前工作区的未提交改动。"
+  ]
+}

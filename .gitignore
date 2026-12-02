@@ -1,0 +1,4 @@
+node_modules/
+plugin/dist/
+*.tsbuildinfo
+.DS_Store
